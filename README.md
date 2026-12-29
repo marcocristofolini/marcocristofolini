@@ -18,7 +18,7 @@ I'm a **Principal SRE, Principal Platform Engineer, and former SRE Tech Lead** w
 | **Incident recovery - Caju** | MTTR reduced from **~120 to ~40 minutes (-67%)**; detection from **~30 to ~2 minutes**; recurring incidents **-40%**; critical availability from **99.5% to 99.9%** |
 | **Delivery - Caju** | Change lead time reduced from **~2 weeks to under 2 days** through GitOps and progressive releases |
 | **Cloud efficiency - Caju** | AWS costs reduced **~28% (~BRL 45k/month)** through rightsizing, autoscaling, and resource cleanup |
-| **24x7 modernization - HostGator / EIG** | Migrated **~80% of production workloads** from on-premises to AWS and standardized Linux automation across **1,000+ servers** |
+| **24x7 modernization - HostGator / EIG** | Led **infrastructure migration between data centers** and standardized Linux automation across **1,000+ servers** |
 
 *These results belong to the roles described below, not to my personal GitHub projects.*
 
@@ -39,7 +39,7 @@ I'm a **Principal SRE, Principal Platform Engineer, and former SRE Tech Lead** w
 
 ### Endurance International Group / HostGator · Senior DevOps & Infrastructure Engineer (2013-2020)
 
-- Helped modernize high-traffic, 24x7 hosting systems; led migration of **~80% of production workloads** from on-premises infrastructure to AWS.
+- Helped modernize high-traffic, 24x7 hosting systems; led **infrastructure migration between data centers**.
 - Automated provisioning and standardized Linux infrastructure, improving operational consistency across a fleet of **1,000+ servers**.
 
 ## Applied AI portfolio for SRE, Platform Engineering & FinOps
@@ -92,24 +92,11 @@ I build open engineering projects focused on a practical modern operations quest
 
 *Scope: personal R&D project using synthetic demand and estimated costs, alongside local observed Kind test metrics (no production cost-savings claim).*
 
-### Additional AI & Incident Engineering projects
+### 4. [AI SRE (`ai-sre`)](https://github.com/marcocristofolini/ai-sre) - LLM-Guided, Read-Only Kubernetes RCA
 
-| Project | Technical focus | Stage / Scope |
-| --- | --- | --- |
-| **[AI SRE (`ai-sre`)](https://github.com/marcocristofolini/ai-sre)** | 100% read-only Kubernetes RCA platform (Apache-2.0): Alertmanager webhooks, Isolation Forest predictive branch, read-only tools (Kubernetes, Prometheus, Loki, GitHub, runbooks), PostgreSQL + pgvector incident memory, human approval (dashboard/Slack), and Helm chart | Verified in CI and local Kind with synthetic failure scenarios; not validated in a production cluster |
-| **[Kubernetes RCA Engine](https://github.com/marcocristofolini/kubernetes-rca-engine)** | Go deterministic RCA engine ("collect deterministic evidence first, infer second") separating symptoms from causes (ephemeral-storage eviction, OOMKilled, CrashLoopBackOff) with optional AI summary | Initial v0.1 implementation and reference architecture in Go |
-| **[Kubernetes Incident Evidence Collector](https://github.com/marcocristofolini/kubernetes-incident-evidence-collector)** | Case study on AI-assisted SRE tooling: read-only Python CLI emitting structured JSON incident snapshots with fixed resource allowlists, default event-message suppression, and atomic POSIX 0600 output | Reviewed prototype with mock-based automated tests; live-cluster validation pending |
+**Read-only Kubernetes RCA with an LLM-guided investigation that cites its evidence:** Alertmanager webhooks, Isolation Forest predictive branch, incident memory in PostgreSQL + pgvector, human approval, and Helm chart.
 
-## Platform Engineering, Reliability & Cloud reference projects
-
-- **[Platform Engineering Reference](https://github.com/marcocristofolini/platform-engineering-reference):** Backstage, Kubernetes, Argo CD (GitOps), and OpenTelemetry reference architecture for developer self-service.
-- **[Production Readiness Framework](https://github.com/marcocristofolini/production-readiness-framework):** practical 9-dimension service review covering SLOs, failure modes, overload protection, backups, deployment safety, observability, incident response, security, and FinOps.
-- **[Terraform Cloud Platform](https://github.com/marcocristofolini/terraform-cloud-platform):** modular Terraform/OpenTofu infrastructure reference separating reusable modules from environment composition.
-- **[Observability Stack](https://github.com/marcocristofolini/observability-stack):** local OpenTelemetry-first stack with OpenTelemetry Collector, Prometheus, Grafana Loki, Grafana Tempo, and Grafana.
-- **[Kubernetes SRE Playbook](https://github.com/marcocristofolini/kubernetes-sre-playbook):** reproducible Kubernetes failure scenarios (OOMKilled, CrashLoopBackOff, ephemeral-storage eviction), runbooks, and structured troubleshooting method.
-- **CLI & operational utilities:** [kubectl-aks-cert-expiration](https://github.com/marcocristofolini/kubectl-aks-cert-expiration) (Go `kubectl` plugin), [kubernetes-resource-calculator](https://github.com/marcocristofolini/kubernetes-resource-calculator) (Python), and [kind-tf](https://github.com/marcocristofolini/kind-tf) (local Kind clusters with Terraform).
-
-*These repositories are reference implementations, prototypes, and labs; each documents its own limitations.*
+*Scope: verified in CI and local Kind with synthetic failure scenarios; not validated in a production cluster.*
 
 ## How I approach system design
 
@@ -120,7 +107,7 @@ I build open engineering projects focused on a practical modern operations quest
 
 **Core stack:** AWS · Azure / AKS · GCP / GKE · Kubernetes · Backstage · Terraform / OpenTofu / Bicep · Argo CD / Flux / Argo Rollouts · Azure DevOps · OPA / Rego · Python / FastAPI / Go · OpenTelemetry · Prometheus / Grafana / Loki / Tempo · Datadog · PostgreSQL / pgvector · MCP & AI Guardrails · FinOps · PCI-DSS-aware operations.
 
-**Credentials earned:** CKA (2023) · AWS Solutions Architect - Associate (2023) · Istio Certified Associate (2022) · Terraform Associate (2022). *Current renewal/expiration status is not asserted.*
+**Certifications (all renewed):** CKA (2023) · AWS Solutions Architect - Associate (2023) · Istio Certified Associate (2023) · Terraform Associate (2022)
 
 **Languages:** Portuguese (native) · English (advanced professional) · Spanish (limited working proficiency).
 
