@@ -4,7 +4,7 @@
 
 Trabalho com sistemas e práticas de engenharia que tornam a produção mais fácil de operar: **serviços confiáveis, plataformas internas compartilhadas, entregas seguras, recuperação rápida de incidentes e IA orientada a evidências para SRE e Engenharia de Plataforma**.
 
-[LinkedIn](https://www.linkedin.com/in/marcocristofolini/) · [Portfólio](https://marcocristofolini.dev) · [Tracecroft AI (`ai-sre-rca`)](https://github.com/marcocristofolini/ai-sre-rca) · [CloudPilot AI](https://github.com/marcocristofolini/cloudpilot-ai) · [PeakGuard AI](https://github.com/marcocristofolini/peakguard-ai) · [English](README.md)
+[LinkedIn](https://www.linkedin.com/in/marcocristofolini/) · [Portfólio](https://marcocristofolini.dev) · [CloudPilot AI](https://github.com/marcocristofolini/cloudpilot-ai) · [Tracecroft AI (`ai-sre-rca`)](https://github.com/marcocristofolini/ai-sre-rca) · [PeakGuard AI](https://github.com/marcocristofolini/peakguard-ai) · [English](README.md)
 
 Sou **Principal SRE, Engenheiro Principal de Plataforma e ex-SRE Tech Lead**, com **mais de 13 anos** em infraestrutura, sistemas distribuídos e engenharia de plataformas. Trabalho diretamente com AWS, Azure e GCP e também na definição de direção técnica, padrões arquiteturais e capacitação de equipes que operam serviços críticos. Minha trajetória vai de hospedagem 24x7 a plataformas globais para desenvolvedores, infraestrutura de fintech regulada e sistemas de IA com validação determinística para operações e plataformas.
 
@@ -46,7 +46,23 @@ Sou **Principal SRE, Engenheiro Principal de Plataforma e ex-SRE Tech Lead**, co
 
 Construo projetos abertos focados em um desafio prático da engenharia moderna: **usar IA para acelerar investigações, provisionamento de plataforma e planejamento de capacidade sem permitir que um modelo invente causas raiz, gere infraestrutura insegura ou ultrapasse fronteiras de segurança**.
 
-### 1. [Tracecroft AI (`ai-sre-rca`)](https://github.com/marcocristofolini/ai-sre-rca) - Investigação SRE Orientada a Evidências e Remediação Controlada
+### 1. [CloudPilot AI (`cloudpilot-ai`)](https://github.com/marcocristofolini/cloudpilot-ai) - Internal Developer Platform Assistida por IA
+
+**IDP que transforma pedidos em linguagem natural (PT-BR e EN) em infraestrutura padronizada a partir de catálogo aprovado, com validação determinística de Terraform, políticas OPA/Rego fail-closed, guardrails FinOps, aprovação humana e servidor MCP.**
+
+| Capacidade | Implementação |
+| --- | --- |
+| **Catálogo aprovado e Terraform determinístico** | Linguagem natural mapeada para módulos tipados (`extra="forbid"`, S3 e SQS+DLQ) com validação real `terraform fmt/init/validate` em CI; controles de segurança nunca são definidos pelo modelo |
+| **Policy-as-Code fail-closed** | Políticas OPA/Rego testadas unitariamente e executadas via `opa eval` e Conftest como única autoridade de autorização |
+| **Terraform PR Reviewer e FinOps** | Analisa plan JSON destacando recursos afetados, mudanças críticas/IAM e risco; estimativas FinOps onde preço ausente é `unpriced` (nunca `0`) e budget guardrails |
+| **AI Gateway, aprovação humana e MCP** | Gateway com allowlist, rate limit, redação, filtro de prompt injection e auditoria; máquina de estados com compare-and-set atômico e aprovação por outro membro do time; **servidor MCP com 10 ferramentas** |
+| **Portal e observabilidade** | Portal React bilíngue (PT-BR/EN), FastAPI + PostgreSQL, logs JSON com correlation id, Prometheus, OpenTelemetry e Grafana |
+
+<a href="https://github.com/marcocristofolini/cloudpilot-ai/blob/main/docs/media/screenshots/pt-BR-overview.png"><img src="https://raw.githubusercontent.com/marcocristofolini/cloudpilot-ai/main/docs/media/screenshots/pt-BR-overview.png" width="700" alt="Portal CloudPilot AI em português exibindo visão geral de solicitações, políticas e aprovações" /></a>
+
+*Escopo: MVP/portfólio validado localmente e em CI; nenhum recurso AWS real é provisionado (sem `terraform apply`), preços FinOps são demonstrativos e integrações Bedrock/GitHub App são testadas via stubs/mocks.*
+
+### 2. [Tracecroft AI (`ai-sre-rca`)](https://github.com/marcocristofolini/ai-sre-rca) - Investigação SRE Orientada a Evidências e Remediação Controlada
 
 **Plataforma multi-tenant de análise de causa raiz (RCA) e remediação controlada para Kubernetes e serviços distribuídos (`v0.8.0-rc.3`).**
 
@@ -63,22 +79,6 @@ Construo projetos abertos focados em um desafio prático da engenharia moderna: 
 *Imagem: investigação local controlada em Kind, exibida como resultado somente leitura; não é um incidente de produção. O projeto é um release candidate em desenvolvimento, sem alegação de implantação em produção.*
 
 [Arquitetura e fronteiras de segurança](https://github.com/marcocristofolini/ai-sre-rca#architectural--security-boundaries) · [Capturas da aplicação](https://github.com/marcocristofolini/ai-sre-rca#application-screenshots--running-local-demo) · [Validação e quality gates](https://github.com/marcocristofolini/ai-sre-rca#validation--quality-gates)
-
-### 2. [CloudPilot AI (`cloudpilot-ai`)](https://github.com/marcocristofolini/cloudpilot-ai) - Internal Developer Platform Assistida por IA
-
-**IDP que transforma pedidos em linguagem natural (PT-BR e EN) em infraestrutura padronizada a partir de catálogo aprovado, com validação determinística de Terraform, políticas OPA/Rego fail-closed, guardrails FinOps, aprovação humana e servidor MCP.**
-
-| Capacidade | Implementação |
-| --- | --- |
-| **Catálogo aprovado e Terraform determinístico** | Linguagem natural mapeada para módulos tipados (`extra="forbid"`, S3 e SQS+DLQ) com validação real `terraform fmt/init/validate` em CI; controles de segurança nunca são definidos pelo modelo |
-| **Policy-as-Code fail-closed** | Políticas OPA/Rego testadas unitariamente e executadas via `opa eval` e Conftest como única autoridade de autorização |
-| **Terraform PR Reviewer e FinOps** | Analisa plan JSON destacando recursos afetados, mudanças críticas/IAM e risco; estimativas FinOps onde preço ausente é `unpriced` (nunca `0`) e budget guardrails |
-| **AI Gateway, aprovação humana e MCP** | Gateway com allowlist, rate limit, redação, filtro de prompt injection e auditoria; máquina de estados com compare-and-set atômico e aprovação por outro membro do time; **servidor MCP com 10 ferramentas** |
-| **Portal e observabilidade** | Portal React bilíngue (PT-BR/EN), FastAPI + PostgreSQL, logs JSON com correlation id, Prometheus, OpenTelemetry e Grafana |
-
-<a href="https://github.com/marcocristofolini/cloudpilot-ai/blob/main/docs/media/screenshots/pt-BR-overview.png"><img src="https://raw.githubusercontent.com/marcocristofolini/cloudpilot-ai/main/docs/media/screenshots/pt-BR-overview.png" width="700" alt="Portal CloudPilot AI em português exibindo visão geral de solicitações, políticas e aprovações" /></a>
-
-*Escopo: MVP/portfólio validado localmente e em CI; nenhum recurso AWS real é provisionado (sem `terraform apply`), preços FinOps são demonstrativos e integrações Bedrock/GitHub App são testadas via stubs/mocks.*
 
 ### 3. [PeakGuard AI (`peakguard-ai`)](https://github.com/marcocristofolini/peakguard-ai) - Simulador de Capacidade, SLO e FinOps com IA Explicável
 
