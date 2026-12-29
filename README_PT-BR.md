@@ -4,7 +4,7 @@
 
 Trabalho com sistemas e práticas de engenharia que tornam a produção mais fácil de operar: **serviços confiáveis, plataformas internas compartilhadas, entregas seguras, recuperação rápida de incidentes e IA orientada a evidências para SRE e Engenharia de Plataforma**.
 
-[LinkedIn](https://www.linkedin.com/in/marcocristofolini/) · [Portfólio](https://marcocristofolini.dev) · [Tracecroft AI (`ai-sre-rca`)](https://github.com/marcocristofolini/ai-sre-rca) · [CloudPilot AI](https://github.com/marcocristofolini/cloudpilot-ai) · [PeakGuard AI](https://github.com/marcocristofolini/peakguard-ai) · [English](README.md)
+[LinkedIn](https://www.linkedin.com/in/marcocristofolini/) · [Portfólio](https://marcocristofolini.dev) · [CloudPilot AI](https://github.com/marcocristofolini/cloudpilot-ai) · [Tracecroft AI (`ai-sre-rca`)](https://github.com/marcocristofolini/ai-sre-rca) · [PeakGuard AI](https://github.com/marcocristofolini/peakguard-ai) · [English](README.md)
 
 Sou **Principal SRE, Engenheiro Principal de Plataforma e ex-SRE Tech Lead**, com **mais de 13 anos** em infraestrutura, sistemas distribuídos e engenharia de plataformas. Trabalho diretamente com AWS, Azure e GCP e também na definição de direção técnica, padrões arquiteturais e capacitação de equipes que operam serviços críticos. Minha trajetória vai de hospedagem 24x7 a plataformas globais para desenvolvedores, infraestrutura de fintech regulada e sistemas de IA com validação determinística para operações e plataformas.
 
@@ -18,7 +18,7 @@ Sou **Principal SRE, Engenheiro Principal de Plataforma e ex-SRE Tech Lead**, co
 | **Recuperação de incidentes - Caju** | MTTR reduzido de **~120 para ~40 minutos (-67%)**; detecção de **~30 para ~2 minutos**; incidentes recorrentes **-40%**; disponibilidade crítica de **99,5% para 99,9%** |
 | **Entrega de software - Caju** | Lead time de mudanças reduzido de **~2 semanas para menos de 2 dias** com GitOps e entrega progressiva |
 | **Eficiência em cloud - Caju** | Custos AWS reduzidos em **~28% (~R$ 45 mil/mês)** com rightsizing, autoscaling e limpeza de recursos |
-| **Modernização 24x7 - HostGator / EIG** | Migração de **~80% dos workloads de produção** para AWS e padronização/automação Linux em **1.000+ servidores** |
+| **Modernização 24x7 - HostGator / EIG** | Liderança da **migração de infraestrutura entre data centers** e padronização/automação Linux em **1.000+ servidores** |
 
 *Os resultados acima vêm das experiências profissionais, não dos projetos pessoais publicados no GitHub.*
 
@@ -39,14 +39,30 @@ Sou **Principal SRE, Engenheiro Principal de Plataforma e ex-SRE Tech Lead**, co
 
 ### Endurance International Group / HostGator · Senior DevOps & Infrastructure Engineer (2013-2020)
 
-- Participei da modernização de sistemas de hospedagem de alto tráfego sob operação 24x7; liderei a migração de **~80% dos workloads de produção** de infraestrutura local para AWS.
+- Participei da modernização de sistemas de hospedagem de alto tráfego sob operação 24x7; liderei a **migração de infraestrutura entre data centers**.
 - Automatizei o provisionamento e padronizei a infraestrutura Linux, elevando a consistência operacional de uma frota de **mais de 1.000 servidores**.
 
 ## Portfólio de projetos com IA para SRE, Plataforma e FinOps
 
 Construo projetos abertos focados em um desafio prático da engenharia moderna: **usar IA para acelerar investigações, provisionamento de plataforma e planejamento de capacidade sem permitir que um modelo invente causas raiz, gere infraestrutura insegura ou ultrapasse fronteiras de segurança**.
 
-### 1. [Tracecroft AI (`ai-sre-rca`)](https://github.com/marcocristofolini/ai-sre-rca) - Investigação SRE Orientada a Evidências e Remediação Controlada
+### 1. [CloudPilot AI (`cloudpilot-ai`)](https://github.com/marcocristofolini/cloudpilot-ai) - Internal Developer Platform Assistida por IA
+
+**IDP que transforma pedidos em linguagem natural (PT-BR e EN) em infraestrutura padronizada a partir de catálogo aprovado, com validação determinística de Terraform, políticas OPA/Rego fail-closed, guardrails FinOps, aprovação humana e servidor MCP.**
+
+| Capacidade | Implementação |
+| --- | --- |
+| **Catálogo aprovado e Terraform determinístico** | Linguagem natural mapeada para módulos tipados (`extra="forbid"`, S3 e SQS+DLQ) com validação real `terraform fmt/init/validate` em CI; controles de segurança nunca são definidos pelo modelo |
+| **Policy-as-Code fail-closed** | Políticas OPA/Rego testadas unitariamente e executadas via `opa eval` e Conftest como única autoridade de autorização |
+| **Terraform PR Reviewer e FinOps** | Analisa plan JSON destacando recursos afetados, mudanças críticas/IAM e risco; estimativas FinOps onde preço ausente é `unpriced` (nunca `0`) e budget guardrails |
+| **AI Gateway, aprovação humana e MCP** | Gateway com allowlist, rate limit, redação, filtro de prompt injection e auditoria; máquina de estados com compare-and-set atômico e aprovação por outro membro do time; **servidor MCP com 10 ferramentas** |
+| **Portal e observabilidade** | Portal React bilíngue (PT-BR/EN), FastAPI + PostgreSQL, logs JSON com correlation id, Prometheus, OpenTelemetry e Grafana |
+
+<a href="https://github.com/marcocristofolini/cloudpilot-ai/blob/main/docs/media/screenshots/pt-BR-overview.png"><img src="https://raw.githubusercontent.com/marcocristofolini/cloudpilot-ai/main/docs/media/screenshots/pt-BR-overview.png" width="700" alt="Portal CloudPilot AI em português exibindo visão geral de solicitações, políticas e aprovações" /></a>
+
+*Escopo: MVP/portfólio validado localmente e em CI; nenhum recurso AWS real é provisionado (sem `terraform apply`), preços FinOps são demonstrativos e integrações Bedrock/GitHub App são testadas via stubs/mocks.*
+
+### 2. [Tracecroft AI (`ai-sre-rca`)](https://github.com/marcocristofolini/ai-sre-rca) - Investigação SRE Orientada a Evidências e Remediação Controlada
 
 **Plataforma multi-tenant de análise de causa raiz (RCA) e remediação controlada para Kubernetes e serviços distribuídos (`v0.8.0-rc.3`).**
 
@@ -64,22 +80,6 @@ Construo projetos abertos focados em um desafio prático da engenharia moderna: 
 
 [Arquitetura e fronteiras de segurança](https://github.com/marcocristofolini/ai-sre-rca#architectural--security-boundaries) · [Capturas da aplicação](https://github.com/marcocristofolini/ai-sre-rca#application-screenshots--running-local-demo) · [Validação e quality gates](https://github.com/marcocristofolini/ai-sre-rca#validation--quality-gates)
 
-### 2. [CloudPilot AI (`cloudpilot-ai`)](https://github.com/marcocristofolini/cloudpilot-ai) - Internal Developer Platform Assistida por IA
-
-**IDP que transforma pedidos em linguagem natural (PT-BR e EN) em infraestrutura padronizada a partir de catálogo aprovado, com validação determinística de Terraform, políticas OPA/Rego fail-closed, guardrails FinOps, aprovação humana e servidor MCP.**
-
-| Capacidade | Implementação |
-| --- | --- |
-| **Catálogo aprovado e Terraform determinístico** | Linguagem natural mapeada para módulos tipados (`extra="forbid"`, S3 e SQS+DLQ) com validação real `terraform fmt/init/validate` em CI; controles de segurança nunca são definidos pelo modelo |
-| **Policy-as-Code fail-closed** | Políticas OPA/Rego testadas unitariamente e executadas via `opa eval` e Conftest como única autoridade de autorização |
-| **Terraform PR Reviewer e FinOps** | Analisa plan JSON destacando recursos afetados, mudanças críticas/IAM e risco; estimativas FinOps onde preço ausente é `unpriced` (nunca `0`) e budget guardrails |
-| **AI Gateway, aprovação humana e MCP** | Gateway com allowlist, rate limit, redação, filtro de prompt injection e auditoria; máquina de estados com compare-and-set atômico e aprovação por outro membro do time; **servidor MCP com 10 ferramentas** |
-| **Portal e observabilidade** | Portal React bilíngue (PT-BR/EN), FastAPI + PostgreSQL, logs JSON com correlation id, Prometheus, OpenTelemetry e Grafana |
-
-<a href="https://github.com/marcocristofolini/cloudpilot-ai/blob/main/docs/media/screenshots/pt-BR-overview.png"><img src="https://raw.githubusercontent.com/marcocristofolini/cloudpilot-ai/main/docs/media/screenshots/pt-BR-overview.png" width="700" alt="Portal CloudPilot AI em português exibindo visão geral de solicitações, políticas e aprovações" /></a>
-
-*Escopo: MVP/portfólio validado localmente e em CI; nenhum recurso AWS real é provisionado (sem `terraform apply`), preços FinOps são demonstrativos e integrações Bedrock/GitHub App são testadas via stubs/mocks.*
-
 ### 3. [PeakGuard AI (`peakguard-ai`)](https://github.com/marcocristofolini/peakguard-ai) - Simulador de Capacidade, SLO e FinOps com IA Explicável
 
 **Demonstrador reproduzível de capacidade, confiabilidade e FinOps que compara autoscaling reativo versus antecipativo sob a mesma carga, expondo risco de SLO e custo estimado - incluindo cenários em que antecipar custa mais.**
@@ -92,24 +92,11 @@ Construo projetos abertos focados em um desafio prático da engenharia moderna: 
 
 *Escopo: projeto pessoal com demanda sintética e custos estimados, acompanhado de métricas observadas em ensaio local em Kind (sem alegação de economia em produção).*
 
-### Outros projetos de IA e Engenharia de Incidentes
+### 4. [AI SRE (`ai-sre`)](https://github.com/marcocristofolini/ai-sre) - RCA de Kubernetes Somente Leitura Guiada por LLM
 
-| Projeto | Foco técnico | Estágio / Escopo |
-| --- | --- | --- |
-| **[AI SRE (`ai-sre`)](https://github.com/marcocristofolini/ai-sre)** | RCA 100% somente leitura para Kubernetes (Apache-2.0): webhooks do Alertmanager, ramo preditivo com Isolation Forest, ferramentas read-only (Kubernetes, Prometheus, Loki, GitHub, runbooks), memória em PostgreSQL + pgvector, aprovação humana (dashboard/Slack) e Helm chart | Validado em CI e cluster Kind com cenários sintéticos; sem validação em cluster de produção |
-| **[Kubernetes RCA Engine](https://github.com/marcocristofolini/kubernetes-rca-engine)** | Motor determinístico em Go ("evidência primeiro, inferência depois") que separa sintomas de causas raiz (eviction por ephemeral-storage, OOMKilled, CrashLoopBackOff) com resumo opcional por IA | Implementação inicial v0.1 e arquitetura de referência em Go |
-| **[Kubernetes Incident Evidence Collector](https://github.com/marcocristofolini/kubernetes-incident-evidence-collector)** | Estudo de caso de desenvolvimento assistido por IA para SRE: CLI Python somente leitura com snapshot JSON estruturado, allowlist fixa, supressão de mensagens sensíveis por padrão e escrita atômica POSIX 0600 | Protótipo revisado com testes automatizados via mocks; validação em cluster real pendente |
+**RCA de Kubernetes somente leitura, com investigação guiada por LLM que cita as evidências consultadas:** webhooks do Alertmanager, ramo preditivo com Isolation Forest, memória de incidentes em PostgreSQL + pgvector, aprovação humana e Helm chart.
 
-## Projetos de referência em Plataforma, Confiabilidade e Cloud
-
-- **[Platform Engineering Reference](https://github.com/marcocristofolini/platform-engineering-reference):** arquitetura de referência de IDP com Backstage, Kubernetes, Argo CD (GitOps) e workloads observáveis por padrão com OpenTelemetry.
-- **[Production Readiness Framework](https://github.com/marcocristofolini/production-readiness-framework):** revisão prática de prontidão para produção em 9 dimensões (SLOs, modos de falha, capacidade/sobrecarga, backup, deploy/rollback, observabilidade, incidentes, segurança e FinOps).
-- **[Terraform Cloud Platform](https://github.com/marcocristofolini/terraform-cloud-platform):** exemplos modulares de infraestrutura Terraform/OpenTofu separando módulos reutilizáveis e composição por ambiente.
-- **[Observability Stack](https://github.com/marcocristofolini/observability-stack):** stack local OpenTelemetry-first com OpenTelemetry Collector, Prometheus, Grafana Loki, Grafana Tempo e Grafana.
-- **[Kubernetes SRE Playbook](https://github.com/marcocristofolini/kubernetes-sre-playbook):** cenários reproduzíveis de falha em Kubernetes (OOMKilled, CrashLoopBackOff, ephemeral-storage eviction), runbooks e método estruturado de troubleshooting.
-- **Utilitários CLI e automação:** [kubectl-aks-cert-expiration](https://github.com/marcocristofolini/kubectl-aks-cert-expiration) (plugin `kubectl` em Go), [kubernetes-resource-calculator](https://github.com/marcocristofolini/kubernetes-resource-calculator) (Python) e [kind-tf](https://github.com/marcocristofolini/kind-tf) (Kind com Terraform).
-
-*São implementações de referência, protótipos e laboratórios; cada repositório documenta suas limitações.*
+*Escopo: validado em CI e em Kind local com cenários sintéticos de falha; sem validação em cluster de produção.*
 
 ## Como abordo o desenho de sistemas
 
@@ -120,7 +107,7 @@ Construo projetos abertos focados em um desafio prático da engenharia moderna: 
 
 **Tecnologias principais:** AWS · Azure / AKS · GCP / GKE · Kubernetes · Backstage · Terraform / OpenTofu / Bicep · Argo CD / Flux / Argo Rollouts · Azure DevOps · OPA / Rego · Python / FastAPI / Go · OpenTelemetry · Prometheus / Grafana / Loki / Tempo · Datadog · PostgreSQL / pgvector · MCP & Guardrails de IA · FinOps · operação sob requisitos PCI-DSS.
 
-**Certificações obtidas:** CKA (2023) · AWS Solutions Architect - Associate (2023) · Istio Certified Associate (2022) · Terraform Associate (2022). *Não afirmo validade ou renovação atual.*
+**Certificações (todas renovadas):** CKA (2023) · AWS Solutions Architect - Associate (2023) · Istio Certified Associate (2023) · Terraform Associate (2022)
 
 **Idiomas:** Português (nativo) · Inglês (avançado profissional) · Espanhol (proficiência profissional limitada).
 
